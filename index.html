@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Следы — карта путешествий</title>
+  <meta name="description" content="Карта путешествий: города России и мир. Где был и куда хочу поехать.">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Следы">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app" id="app" data-sheet="peek">
+    <aside class="panel" id="panel" aria-label="Список мест">
+      <div class="sheet-grab" id="sheetGrab"><span class="sheet-handle"></span></div>
+
+      <header class="panel__head">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand__name">Следы</h1>
+            <p class="brand__sub">Карта путешествий</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-action="settings" data-icon="settings" aria-label="Настройки"></button>
+      </header>
+
+      <div class="panel__body">
+        <div class="seg seg--desk" role="tablist" aria-label="Раздел">
+          <button type="button" role="tab" data-section="ru">Россия</button>
+          <button type="button" role="tab" data-section="world">Мир</button>
+        </div>
+
+        <section class="stats" id="stats" aria-live="polite"></section>
+
+        <div class="tabs-row">
+          <div class="tabs" role="tablist" aria-label="Статус">
+            <button type="button" role="tab" class="tab" data-status="visited">Был <span class="tab__count" data-count="visited"></span></button>
+            <button type="button" role="tab" class="tab" data-status="wish">Хочу побывать <span class="tab__count" data-count="wish"></span></button>
+          </div>
+          <button type="button" class="icon-btn icon-btn--accent" data-action="add" data-icon="add" aria-label="Добавить место"></button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__icon" data-icon="search"></span>
+            <input type="search" id="search" placeholder="Поиск по списку" autocomplete="off" enterkeyhint="search">
+          </label>
+          <button type="button" class="chip" id="sortBtn" data-action="sort"></button>
+          <button type="button" class="chip chip--icon" id="randomBtn" data-action="random" data-icon="dice" aria-label="Куда поехать?" hidden></button>
+        </div>
+
+        <div class="list" id="list" role="list"></div>
+      </div>
+
+      <footer class="panel__foot">
+        <button type="button" class="btn btn--primary btn--block" data-action="add">Добавить место</button>
+      </footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div class="topbar">
+        <div class="seg seg--glass" role="tablist" aria-label="Раздел">
+          <button type="button" role="tab" data-section="ru">Россия</button>
+          <button type="button" role="tab" data-section="world">Мир</button>
+        </div>
+        <button type="button" class="round-btn" data-action="settings" data-icon="settings" aria-label="Настройки"></button>
+      </div>
+
+      <div id="map" class="map" aria-label="Карта"></div>
+
+      <div class="map-tools">
+        <button type="button" class="round-btn" id="trailBtn" data-action="toggle-trail" data-icon="route" aria-label="Показать путь" aria-pressed="true"></button>
+        <button type="button" class="round-btn" data-action="fit" data-icon="fit" aria-label="Показать всё"></button>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span class="legend__item legend__item--v">Был</span>
+        <span class="legend__item legend__item--w">Хочу побывать</span>
+      </div>
+
+      <aside class="card" id="card" hidden></aside>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-action="close-modal"></div>
+    <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-handle sheet-handle--modal" aria-hidden="true"></div>
+      <header class="modal__head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="icon-btn" data-action="close-modal" data-icon="close" aria-label="Закрыть"></button>
+      </header>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
