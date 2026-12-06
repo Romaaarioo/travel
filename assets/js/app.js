@@ -5,7 +5,7 @@ import { ICON } from './icons.js';
 import * as V from './views.js';
 import { $, $$, debounce, isNum, norm, uid } from './util.js';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const SORT_LABEL = { name: 'По имени', date: 'По дате', rating: 'По оценке' };
 const SORT_NEXT = { name: 'date', date: 'rating', rating: 'name' };
 const RU_BOUNDS = [[19.5, 41], [180, 77]];

@@ -241,6 +241,10 @@ export function settingsHtml(theme, version) {
       <button type="button" class="btn btn--danger btn--block" data-action="reset">Очистить список</button>
     </div>
     <div class="setting">
+      <p class="setting__title">На iPhone</p>
+      <p class="setting__hint">Открой сайт в Safari, нажми «Поделиться» и выбери «На экран Домой». Приложение будет открываться без адресной строки.</p>
+    </div>
+    <div class="setting">
       <p class="setting__title">Обновления</p>
       <p class="setting__hint">Приложение проверяет обновления при каждом открытии, если есть интернет.</p>
       <button type="button" class="btn btn--ghost btn--block" data-action="check-update">${ICON.refresh} Проверить сейчас</button>

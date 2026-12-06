@@ -1,4 +1,4 @@
-const CACHE = 'sledy-shell-v1';
+const CACHE = 'sledy-shell-v2';
 const SHELL = [
   './',
   './index.html',
